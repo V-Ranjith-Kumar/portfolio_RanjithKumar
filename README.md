@@ -1,3 +1,2 @@
-# Welcome to your Lovable project
 
-TODO: Document your project here
+“This is my portfolio. Please take a look at my details.”
