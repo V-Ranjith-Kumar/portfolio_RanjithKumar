@@ -77,12 +77,12 @@ const Contact = () => {
           className="lg:col-span-2 glass-strong rounded-3xl p-8 space-y-6"
         >
           <h3 className="font-display text-2xl font-bold">Reach out</h3>
-          <p className="text-muted-foreground text-sm">Prefer email or socials? Pick your favourite portal.</p>
+          <p className="text-muted-foreground text-sm">Connect with Ranjith Kumar V through any of these channels.</p>
 
           {[
-            { icon: Mail, head: "Email", body: "hello@ranjith.dev" },
-            { icon: Phone, head: "Phone", body: "+91 · available on request" },
-            { icon: MapPin, head: "Based in", body: "Tamil Nadu, India" },
+            { icon: MapPin, head: "Name", body: "Ranjith Kumar V", href: undefined },
+            { icon: Mail, head: "Email", body: "v.ranjithkumar.cs@gmail.com", href: "mailto:v.ranjithkumar.cs@gmail.com" },
+            { icon: Phone, head: "Phone", body: "+91 9345813559", href: "tel:+919345813559" },
           ].map((c, i) => (
             <motion.div
               key={c.head}
@@ -97,7 +97,13 @@ const Contact = () => {
               </div>
               <div>
                 <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{c.head}</div>
-                <div className="font-medium">{c.body}</div>
+                {c.href ? (
+                  <a href={c.href} className="font-medium hover:text-primary transition-colors">
+                    {c.body}
+                  </a>
+                ) : (
+                  <div className="font-medium">{c.body}</div>
+                )}
               </div>
             </motion.div>
           ))}

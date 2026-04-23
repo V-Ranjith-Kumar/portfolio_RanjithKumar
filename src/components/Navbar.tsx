@@ -9,7 +9,6 @@ const links = [
   { to: "/projects", label: "Projects" },
   { to: "/skills", label: "Skills" },
   { to: "/resume", label: "Resume" },
-  { to: "/articles", label: "Articles" },
   { to: "/profiles", label: "Coding" },
   { to: "/contact", label: "Contact" },
 ];
@@ -46,7 +45,7 @@ export const Navbar = () => {
               </div>
             </div>
             <span className="font-display font-bold tracking-tight text-lg hidden sm:block">
-              Ranjith<span className="text-primary">.</span>
+              Ranjith Kumar V<span className="text-primary">.</span>
             </span>
           </Link>
 

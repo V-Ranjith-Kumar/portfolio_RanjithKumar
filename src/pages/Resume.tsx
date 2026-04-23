@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Download, FileText, Briefcase, GraduationCap, Award } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { useState } from "react";
+import type React from "react";
 
 const sections = [
   {
@@ -29,16 +30,15 @@ const sections = [
     ],
   },
 ];
+const resumeLink = "https://pdf.ac/nhqNBM5G";
 
 const Resume = () => {
   const [ripple, setRipple] = useState<{ x: number; y: number; id: number } | null>(null);
 
-  const onDownload = (e: React.MouseEvent<HTMLButtonElement>) => {
+  const onDownload = (e: React.MouseEvent<HTMLAnchorElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     setRipple({ x: e.clientX - r.left, y: e.clientY - r.top, id: Date.now() });
     setTimeout(() => setRipple(null), 700);
-    // placeholder download
-    window.print();
   };
 
   return (
@@ -54,7 +54,10 @@ const Resume = () => {
           transition={{ delay: 0.3 }}
           className="mt-8 flex justify-center"
         >
-          <button
+          <a
+            href={resumeLink}
+            target="_blank"
+            rel="noreferrer"
             onClick={onDownload}
             className="relative overflow-hidden inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-purple text-primary-foreground font-semibold animate-pulse-glow hover:scale-[1.03] active:scale-95 transition-transform"
           >
@@ -70,7 +73,7 @@ const Resume = () => {
                 style={{ left: ripple.x, top: ripple.y, width: 40, height: 40, marginLeft: -20, marginTop: -20 }}
               />
             )}
-          </button>
+          </a>
         </motion.div>
       </PageHeader>
 
@@ -92,20 +95,16 @@ const Resume = () => {
                 <div className="text-xs text-muted-foreground">Last updated · {new Date().toLocaleDateString()}</div>
               </div>
             </div>
-            <div className="mt-8 space-y-3 flex-1">
-              <div className="h-2 rounded bg-white/10 w-3/4" />
-              <div className="h-2 rounded bg-white/10 w-full" />
-              <div className="h-2 rounded bg-white/10 w-5/6" />
-              <div className="h-2 rounded bg-primary/40 w-1/2 mt-6" />
-              <div className="h-2 rounded bg-white/10 w-full" />
-              <div className="h-2 rounded bg-white/10 w-4/5" />
-              <div className="h-2 rounded bg-white/10 w-2/3" />
-              <div className="h-2 rounded bg-primary/40 w-1/3 mt-6" />
-              <div className="h-2 rounded bg-white/10 w-full" />
-              <div className="h-2 rounded bg-white/10 w-3/4" />
+            <div className="mt-8 flex-1 overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+              <iframe
+                src={resumeLink}
+                title="Ranjith Kumar V resume preview"
+                loading="lazy"
+                className="w-full h-full min-h-[20rem]"
+              />
             </div>
             <div className="mt-6 pt-6 border-t border-white/10 text-xs text-muted-foreground">
-              PDF · 2 pages · 184 KB
+              Resume preview · opens full document in a new tab
             </div>
           </div>
         </motion.div>

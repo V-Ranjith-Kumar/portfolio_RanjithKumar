@@ -1,7 +1,9 @@
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import { ExternalLink, Github, X } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
+import { useQuery } from "@tanstack/react-query";
 
 interface Project {
   title: string;
@@ -9,61 +11,27 @@ interface Project {
   description: string;
   tags: string[];
   cover: string;
-  live?: string;
-  repo?: string;
+  repo: string;
 }
 
-const projects: Project[] = [
-  {
-    title: "Devil Portfolio",
-    tagline: "Cinematic dark portfolio",
-    description: "A motion-rich React + Three.js portfolio with particle interactions, lazy 3D scenes and cinematic page transitions.",
-    tags: ["React", "Framer", "Three.js", "Tailwind"],
-    cover: "linear-gradient(135deg, #7f00ff, #a855f7, #0a0a0a)",
-    live: "#",
-    repo: "#",
-  },
-  {
-    title: "TaskForge",
-    tagline: "Java task manager",
-    description: "Multi-user task management built in Java with a clean Swing UI and a SQLite-backed storage layer.",
-    tags: ["Java", "Swing", "SQLite"],
-    cover: "linear-gradient(135deg, #1e1e3f, #7f00ff, #c084fc)",
-    repo: "#",
-  },
-  {
-    title: "PyScraper",
-    tagline: "News aggregator in Python",
-    description: "Async Python scraper that aggregates news headlines, deduplicates and ranks them by sentiment.",
-    tags: ["Python", "asyncio", "BeautifulSoup"],
-    cover: "linear-gradient(135deg, #0a0a0a, #5b21b6, #a855f7)",
-    repo: "#",
-  },
-  {
-    title: "GlowUI Kit",
-    tagline: "Component library",
-    description: "Accessible React components with Tailwind, designed around a glow-first aesthetic and dark themes.",
-    tags: ["React", "Tailwind", "Storybook"],
-    cover: "linear-gradient(135deg, #2e1065, #7c3aed, #f0abfc)",
-    live: "#",
-  },
-  {
-    title: "AlgoVault",
-    tagline: "DSA companion",
-    description: "Personal vault of 300+ solved DSA problems with explanations, time complexity and practice mode.",
-    tags: ["Next.js", "MDX", "Prisma"],
-    cover: "linear-gradient(135deg, #0a0a0a, #6d28d9, #c084fc)",
-    repo: "#",
-  },
-  {
-    title: "MoodCanvas",
-    tagline: "Sentiment art generator",
-    description: "Generative art that responds to typed mood — turning words into purple-tinged generative compositions.",
-    tags: ["Canvas", "JS", "AI"],
-    cover: "linear-gradient(135deg, #1a0033, #a855f7, #ffffff)",
-    live: "#",
-  },
-];
+interface GithubRepo {
+  id: number;
+  name: string;
+  html_url: string;
+  description: string | null;
+  topics?: string[];
+  language: string | null;
+  fork: boolean;
+}
+
+const toProject = (repo: GithubRepo): Project => ({
+  title: repo.name.replace(/-/g, " "),
+  tagline: repo.language ? `${repo.language} repository` : "GitHub repository",
+  description: repo.description || "Explore this GitHub project by Ranjith Kumar V.",
+  tags: (repo.topics?.length ? repo.topics.slice(0, 3) : [repo.language || "Code"]).filter(Boolean),
+  cover: `https://opengraph.githubassets.com/1/V-Ranjith-Kumar/${repo.name}`,
+  repo: repo.html_url,
+});
 
 const TiltCard = ({ p, onOpen }: { p: Project; onOpen: () => void }) => {
   const ref = useRef<HTMLButtonElement>(null);
@@ -72,7 +40,7 @@ const TiltCard = ({ p, onOpen }: { p: Project; onOpen: () => void }) => {
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [10, -10]), { stiffness: 200, damping: 20 });
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-10, 10]), { stiffness: 200, damping: 20 });
 
-  const onMove = (e: React.MouseEvent) => {
+  const onMove = (e: MouseEvent<HTMLButtonElement>) => {
     const r = ref.current!.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5);
     my.set((e.clientY - r.top) / r.height - 0.5);
@@ -89,7 +57,13 @@ const TiltCard = ({ p, onOpen }: { p: Project; onOpen: () => void }) => {
       whileHover={{ y: -6 }}
       className="group relative text-left rounded-3xl overflow-hidden glass-strong border border-white/10 hover:border-primary/50 transition-colors"
     >
-      <div className="aspect-[4/3] relative overflow-hidden" style={{ background: p.cover }}>
+      <div className="aspect-[4/3] relative overflow-hidden bg-black/50">
+        <img
+          src={p.cover}
+          alt={`${p.title} project`}
+          loading="lazy"
+          className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-glow" />
         <div className="absolute top-4 left-4 flex flex-wrap gap-1.5" style={{ transform: "translateZ(40px)" }}>
@@ -109,6 +83,16 @@ const TiltCard = ({ p, onOpen }: { p: Project; onOpen: () => void }) => {
 
 const Projects = () => {
   const [active, setActive] = useState<Project | null>(null);
+  const { data: projects = [], isLoading } = useQuery({
+    queryKey: ["github-projects", "V-Ranjith-Kumar"],
+    queryFn: async (): Promise<Project[]> => {
+      const response = await fetch("https://api.github.com/users/V-Ranjith-Kumar/repos?sort=updated&per_page=12");
+      if (!response.ok) throw new Error("Failed to fetch GitHub projects");
+      const repos: GithubRepo[] = await response.json();
+      return repos.filter((repo) => !repo.fork).map(toProject);
+    },
+    staleTime: 1000 * 60 * 10,
+  });
 
   return (
     <div>
@@ -119,6 +103,10 @@ const Projects = () => {
       />
 
       <section className="container pb-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 [perspective:1200px]">
+        {isLoading &&
+          Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="rounded-3xl glass-strong h-[20rem] animate-pulse" />
+          ))}
         {projects.map((p, i) => (
           <motion.div
             key={p.title}
@@ -150,7 +138,8 @@ const Projects = () => {
               className="relative z-10 max-w-2xl w-full glass-strong rounded-3xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="aspect-video relative" style={{ background: active.cover }}>
+              <div className="aspect-video relative bg-black/50">
+                <img src={active.cover} alt={`${active.title} preview`} className="w-full h-full object-cover" />
                 <button
                   aria-label="Close"
                   onClick={() => setActive(null)}
@@ -169,16 +158,12 @@ const Projects = () => {
                   ))}
                 </div>
                 <div className="mt-6 flex gap-3">
-                  {active.live && (
-                    <a href={active.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-purple text-primary-foreground font-semibold">
-                      <ExternalLink size={16} /> Live
-                    </a>
-                  )}
-                  {active.repo && (
-                    <a href={active.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass border border-white/10">
-                      <Github size={16} /> Code
-                    </a>
-                  )}
+                  <a href={active.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-purple text-primary-foreground font-semibold">
+                    <Github size={16} /> GitHub
+                  </a>
+                  <a href={active.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass border border-white/10">
+                    <ExternalLink size={16} /> Open Repo
+                  </a>
                 </div>
               </div>
             </motion.div>

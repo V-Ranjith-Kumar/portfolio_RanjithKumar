@@ -46,14 +46,16 @@ const Hero = () => {
           </motion.div>
 
           <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight">
-            {word("I build")}
-            <br />
-            <span className="text-gradient animate-gradient bg-gradient-purple bg-[length:200%_200%]">
-              {word("dark, dangerous")}
-            </span>
-            <br />
-            {word("web experiences.")}
+            {word("Hi, I'm Ranjith Kumar V")}
           </h1>
+          <motion.h2
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7, duration: 0.6 }}
+            className="mt-5 text-xl md:text-2xl font-semibold text-primary tracking-wide"
+          >
+            Full Stack Developer
+          </motion.h2>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -61,9 +63,9 @@ const Hero = () => {
             transition={{ delay: 1, duration: 0.7 }}
             className="mt-8 max-w-xl text-lg text-muted-foreground leading-relaxed"
           >
-            I'm <span className="text-foreground font-semibold">Ranjith Kumar V</span> — a developer at
-            R.M.K College of Engineering crafting motion-rich interfaces with Java, Python &
-            modern web tech.
+            I'm <span className="text-foreground font-semibold">Ranjith Kumar V</span>, a full stack developer
+            from R.M.K College of Engineering crafting motion-rich interfaces with Java, Python,
+            React, and modern web technologies.
           </motion.p>
 
           <motion.div

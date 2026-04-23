@@ -6,7 +6,7 @@ export const Footer = () => (
     <div className="container py-12 flex flex-col md:flex-row items-center justify-between gap-6">
       <div>
         <div className="font-display font-bold text-xl">
-          Ranjith<span className="text-primary">.</span>
+          Ranjith Kumar V<span className="text-primary">.</span>
         </div>
         <p className="text-sm text-muted-foreground mt-1">
           Crafted with code, caffeine & a touch of devilry · © {new Date().getFullYear()}
@@ -14,7 +14,7 @@ export const Footer = () => (
       </div>
       <SocialDock />
       <Link to="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-        hello@ranjith.dev
+        v.ranjithkumar.cs@gmail.com
       </Link>
     </div>
   </footer>

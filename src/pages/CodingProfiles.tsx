@@ -1,12 +1,11 @@
 import { motion } from "framer-motion";
 import { PageHeader } from "@/components/PageHeader";
-import { Github, Code2, Trophy, ArrowUpRight } from "lucide-react";
+import { Github, Code2, Linkedin, ArrowUpRight } from "lucide-react";
 
 const profiles = [
-  { name: "GitHub", handle: "@ranjithkumar", icon: Github, color: "from-purple-600 to-fuchsia-500", stats: [["Repos", "32"], ["Stars", "120"], ["Streak", "84d"]], href: "https://github.com" },
-  { name: "LeetCode", handle: "ranjith_codes", icon: Code2, color: "from-violet-500 to-purple-700", stats: [["Solved", "320"], ["Rating", "1850"], ["Rank", "Knight"]], href: "https://leetcode.com" },
-  { name: "SkillRack", handle: "ranjith.kumar", icon: Trophy, color: "from-fuchsia-500 to-purple-600", stats: [["Programs", "412"], ["Rank", "1245"], ["Badges", "18"]], href: "https://skillrack.com" },
-  { name: "HackerRank", handle: "ranjith_dev", icon: Code2, color: "from-purple-700 to-violet-500", stats: [["Stars", "5★"], ["Certs", "4"], ["Score", "2410"]], href: "https://hackerrank.com" },
+  { name: "GitHub", handle: "V-Ranjith-Kumar", icon: Github, color: "from-purple-600 to-fuchsia-500", stats: [["Primary", "Projects"], ["Focus", "Open Source"], ["Profile", "Active"]], href: "https://github.com/V-Ranjith-Kumar" },
+  { name: "LinkedIn", handle: "ranjith-kumar-v", icon: Linkedin, color: "from-violet-500 to-purple-700", stats: [["Role", "Full Stack"], ["Network", "Growing"], ["Status", "Open"]], href: "https://www.linkedin.com/in/ranjith-kumar-v-10915b34a/" },
+  { name: "LeetCode", handle: "RANJITH_KUMAR777", icon: Code2, color: "from-fuchsia-500 to-purple-600", stats: [["Practice", "DSA"], ["Track", "Daily"], ["Mindset", "Consistent"]], href: "https://leetcode.com/u/RANJITH_KUMAR777/" },
 ];
 
 const CodingProfiles = () => (
@@ -35,7 +34,7 @@ const CodingProfiles = () => (
           <div className="relative flex items-start justify-between">
             <div className="flex items-center gap-4">
               <motion.div
-                whileHover={{ rotate: [0, -6, 6, 0], scale: 1.1 }}
+                whileHover={{ rotate: [0, -6, 6, 0], scale: 1.12, y: -4 }}
                 className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${p.color} grid place-items-center text-primary-foreground shadow-[0_0_30px_hsl(var(--primary)/0.4)]`}
               >
                 <p.icon size={26} />
@@ -45,7 +44,7 @@ const CodingProfiles = () => (
                 <div className="text-sm text-muted-foreground">{p.handle}</div>
               </div>
             </div>
-            <ArrowUpRight className="text-muted-foreground group-hover:text-primary transition-all duration-500 group-hover:rotate-45" size={20} />
+            <ArrowUpRight className="text-muted-foreground group-hover:text-primary transition-all duration-500 group-hover:rotate-45 group-hover:scale-110" size={20} />
           </div>
 
           <div className="relative mt-7 grid grid-cols-3 gap-3">

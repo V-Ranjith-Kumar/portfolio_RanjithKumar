@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim";
 import type { ISourceOptions } from "@tsparticles/engine";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export const ParticleField = ({ density = 60 }: { density?: number }) => {
   const [ready, setReady] = useState(false);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -15,7 +17,7 @@ export const ParticleField = ({ density = 60 }: { density?: number }) => {
   const options: ISourceOptions = {
     fullScreen: { enable: false },
     background: { color: { value: "transparent" } },
-    fpsLimit: 60,
+    fpsLimit: isMobile ? 40 : 60,
     detectRetina: true,
     interactivity: {
       events: {
@@ -28,18 +30,18 @@ export const ParticleField = ({ density = 60 }: { density?: number }) => {
       },
     },
     particles: {
-      number: { value: density, density: { enable: true } },
+      number: { value: isMobile ? Math.max(24, Math.floor(density * 0.45)) : density, density: { enable: true } },
       color: { value: ["#a855f7", "#7f00ff", "#c084fc"] },
       links: {
         enable: true,
         color: "#a855f7",
-        distance: 140,
-        opacity: 0.25,
+        distance: isMobile ? 100 : 140,
+        opacity: isMobile ? 0.18 : 0.25,
         width: 1,
       },
       move: {
         enable: true,
-        speed: 0.8,
+        speed: isMobile ? 0.45 : 0.8,
         outModes: { default: "out" },
       },
       opacity: {
